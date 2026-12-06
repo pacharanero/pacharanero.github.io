@@ -1,0 +1,10 @@
+/_site/
+/.private/
+
+# Disposable agent and browser-automation artefacts
+/.claude/
+/.playwright-mcp/
+/.playwright/
+/playwright-report/
+/blob-report/
+/test-results/

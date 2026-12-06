@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Build redirect pages, or regenerate the redirect table from the deck inventory.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+command -v python3 >/dev/null || { echo 'Install Python 3 to build the redirect site.' >&2; exit 1; }
+exec python3 -B s/redirects.py "$@"

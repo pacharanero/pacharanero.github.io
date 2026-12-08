@@ -25,6 +25,19 @@ PAGE = '''<!doctype html>
 <body><main><h1>{title}</h1><p><a href="{link}">{label}</a></p></main></body>
 </html>
 '''
+DEEP_LINK = '''<script>
+const aliases = %s;
+const [alias, ...rest] = location.pathname.slice(1).split('/');
+if (Object.hasOwn(aliases, alias)) {
+  const base = new URL(aliases[alias] + '/', '%s/');
+  const target = new URL(base.href + rest.join('/'));
+  if (target.origin === base.origin && target.pathname.startsWith(base.pathname)) {
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target.href);
+  }
+}
+</script>'''
 
 
 def record(pairs):
@@ -67,6 +80,9 @@ def build(table):
         staging.mkdir()
         (staging / 'index.html').write_text(PAGE.format(title='Marcus Baw’s presentations', head='',
                                                        link=INDEX, label='Browse the presentations'), encoding='utf-8')
+        (staging / '404.html').write_text(PAGE.format(title='Slide deck not found',
+                                                     head=DEEP_LINK % (json.dumps(table), SLIDES),
+                                                     link=INDEX, label='Browse the presentations'), encoding='utf-8')
         for alias, deck in table.items():
             target = f'{SLIDES}/{deck}/'
             head = f'''<link rel="canonical" href="{target}">
